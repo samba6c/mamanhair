@@ -39,15 +39,12 @@ button { font-family: inherit; }
   line-height: .95;
 }
 
-/* ========== INTRO ========== */
+/* ========== INTRO : RIDEAU ROSE ========== */
 #intro {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--pink);
+  background: #ffe4f0;
   overflow: hidden;
 }
 
@@ -55,31 +52,52 @@ button { font-family: inherit; }
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50%;
-  background: repeating-linear-gradient(90deg, #ff2d7e 0 24px, #ff6aa3 24px 48px);
+  width: 51%;
+  background:
+    repeating-linear-gradient(90deg, rgba(90,0,40,.22) 0 6px, transparent 6px 46px),
+    linear-gradient(90deg, #b0124f 0%, #ff4d94 22%, #e91e63 40%, #ff8fc0 55%, #e91e63 72%, #ff4d94 88%, #b0124f 100%);
   transition: transform 1.6s cubic-bezier(.7, 0, .2, 1);
+  z-index: 1;
 }
-.curtain.left { left: 0; }
-.curtain.right { right: 0; }
-#intro.open .curtain.left { transform: translateX(-102%); }
-#intro.open .curtain.right { transform: translateX(102%); }
+.curtain.left  { left: 0; box-shadow: inset -20px 0 30px rgba(0,0,0,.25); }
+.curtain.right { right: 0; box-shadow: inset 20px 0 30px rgba(0,0,0,.25); }
+
+.rod {
+  position: absolute;
+  top: 9%;
+  left: 3%;
+  right: 3%;
+  height: 16px;
+  border-radius: 10px;
+  background: linear-gradient(#fff6d6, #d4a94a 60%, #8a6420);
+  box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  z-index: 2;
+  transition: opacity .6s;
+}
+
+#intro.open .curtain.left  { transform: translateX(-101%); }
+#intro.open .curtain.right { transform: translateX(101%); }
+#intro.open .rod { opacity: 0; }
 
 .intro-content {
-  position: relative;
-  z-index: 2;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
   text-align: center;
   color: var(--white);
-  padding: 20px;
-  transition: opacity .4s, transform .4s;
+  width: 92%;
+  transition: opacity .4s;
 }
-#intro.open .intro-content { opacity: 0; transform: scale(.95); }
+#intro.open .intro-content { opacity: 0; pointer-events: none; }
 
 .bow {
   display: inline-block;
   font-size: 56px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   animation: bounce 1.4s ease-in-out infinite;
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.3));
 }
 
 @keyframes bounce {
@@ -97,6 +115,7 @@ button { font-family: inherit; }
   font-weight: 800;
   font-size: 13px;
   margin: 16px 0 34px;
+  text-shadow: 2px 2px 0 var(--ink);
 }
 
 .enter {
@@ -109,7 +128,7 @@ button { font-family: inherit; }
   font-weight: 800;
   letter-spacing: 2px;
   font-size: 15px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
   transition: transform .2s;
 }
 .enter:hover { transform: scale(1.08) rotate(-2deg); }
@@ -467,7 +486,6 @@ section.block { padding: 110px 6%; }
 .social .wa { background: #25d366; }
 .social .tt { background: var(--ink); }
 .social .sc { background: #fffc00; color: var(--ink); }
-.social .sc svg { color: var(--ink); }
 
 .social .icon-bg {
   background: var(--white);
@@ -528,12 +546,13 @@ footer span { color: var(--pink); }
 <div id="intro">
   <div class="curtain left"></div>
   <div class="curtain right"></div>
+  <div class="rod"></div>
 
   <div class="intro-content">
     <div class="bow">🎀</div>
     <h1 class="display">Maman<br>Beauty Hair</h1>
     <p>BEAUTY • STYLE • ELEGANCE</p>
-    <button class="enter" onclick="enterSite()">ENTRER →</button>
+    <button class="enter" id="enterBtn">ENTRER →</button>
   </div>
 </div>
 
@@ -627,3 +646,106 @@ footer span { color: var(--pink); }
   </p>
 
   <div class="social">
+    <a class="wa" href="https://wa.me/221767753406" target="_blank" rel="noopener">
+      <span class="icon-bg">
+        <svg viewBox="0 0 24 24" fill="#25d366" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.46-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/>
+        </svg>
+      </span>
+      WhatsApp
+    </a>
+
+    <a class="tt" href="https://www.tiktok.com/@mamanbeautyhair1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#ff2d7e" aria-hidden="true">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.9 2.9 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.34 6.34 0 0 0-.88-.06 6.33 6.33 0 1 0 6.33 6.33V8.97a8.16 8.16 0 0 0 4.77 1.52V7.05a4.79 4.79 0 0 1-1-.36z"/>
+      </svg>
+      TikTok
+    </a>
+
+    <a class="sc" href="https://www.snapchat.com/add/mamandiouf27311" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#fffc00" stroke="#1a0a12" stroke-width="1.2" stroke-linejoin="round" d="M12 2c-3.1 0-5.1 2.3-5.1 5.3v2.1c-.5.2-1.1.4-1.8.4-.3 0-.5.2-.4.5.5 1 2.1 1.8 3.2 2.2.1.4.2.8.5 1.1-.6.3-1.4.9-1.4 1.7 0 .9 1.1 1.5 3.1 1.7.1.3.3.9.8 1.5.7.8 1.7 1 3.1 1 1.4 0 2.4-.2 3.1-1 .5-.6.7-1.2.8-1.5 2-.2 3.1-.8 3.1-1.7 0-.8-.8-1.4-1.4-1.7.3-.3.4-.7.5-1.1 1.1-.4 2.7-1.2 3.2-2.2.1-.3-.1-.5-.4-.5-.7 0-1.3-.2-1.8-.4V7.3C17.1 4.3 15.1 2 12 2z"/>
+      </svg>
+      Snapchat
+    </a>
+  </div>
+
+  <a class="cta" href="https://wa.me/221767753406?text=Bonjour%20Maman%20Beauty%20Hair%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">
+    PRENDRE RENDEZ-VOUS →
+  </a>
+</section>
+
+</main>
+
+<footer>
+  © 2026 <span>Maman Beauty Hair</span> • Votre beauté, notre priorité 🎀
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <span class="close" id="closeBtn">&times;</span>
+  <img id="largeImage" src="" alt="Photo agrandie">
+</div>
+
+<script>
+/* Rideau : ouverture au clic sur ENTRER */
+const intro = document.getElementById("intro");
+document.getElementById("enterBtn").addEventListener("click", () => {
+  intro.classList.add("open");
+  setTimeout(() => { intro.style.display = "none"; }, 1700);
+});
+
+/* Header qui change au scroll */
+const header = document.getElementById("top");
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 60);
+});
+
+/* Galerie automatique */
+const gallery = document.getElementById("gallery");
+
+for (let i = 1; i <= 12; i++) {
+  const item = document.createElement("div");
+  item.className = "gallery-item";
+
+  const img = document.createElement("img");
+  img.src = `Photo${i}.JPG`;
+  img.alt = `Réalisation Maman Beauty Hair ${i}`;
+  img.loading = "lazy";
+
+  img.onerror = () => { item.style.display = "none"; };
+
+  item.appendChild(img);
+  item.addEventListener("click", () => openImage(img.src));
+  gallery.appendChild(item);
+}
+
+/* Apparition des photos au scroll */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add("visible"), index * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".gallery-item").forEach(el => observer.observe(el));
+
+/* Agrandissement des photos */
+const lightbox = document.getElementById("lightbox");
+function openImage(src) {
+  document.getElementById("largeImage").src = src;
+  lightbox.classList.add("show");
+}
+function closeImage() {
+  lightbox.classList.remove("show");
+}
+lightbox.addEventListener("click", closeImage);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeImage();
+});
+</script>
+
+</body>
+</html>
